@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Stopwatch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="particles-bg"></div>
+    <div class="matrix-overlay" id="matrix-overlay"></div>
+    <div class="galaxy-overlay" id="galaxy-overlay"></div>
+    
+    <header class="app-header">
+        <div class="logo-wrap" id="logo" tabindex="0" role="button" aria-label="App Logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        </div>
+        <h1 class="app-title">Chrono<span class="highlight">Sphere</span></h1>
+        <div class="top-controls">
+            <button class="icon-btn" id="btn-theme" aria-label="Toggle Theme (D)" title="Toggle Theme (D)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+            <button class="icon-btn" id="btn-mute" aria-label="Toggle Sound (M)" title="Toggle Sound (M)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </button>
+            <button class="icon-btn" id="btn-fullscreen" aria-label="Toggle Fullscreen (F)" title="Toggle Fullscreen (F)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <!-- Main Timer Card -->
+        <section class="card timer-card glass">
+            <div class="timer-container">
+                <svg class="progress-ring" width="280" height="280">
+                    <circle class="progress-ring__circle_bg" stroke="rgba(255,255,255,0.1)" stroke-width="8" fill="transparent" r="130" cx="140" cy="140"/>
+                    <circle class="progress-ring__circle" id="progress-circle" stroke="var(--primary)" stroke-width="8" fill="transparent" r="130" cx="140" cy="140"/>
+                </svg>
+                <div class="display" id="display" tabindex="0">
+                    <span class="time-part" id="hrs">00</span><span class="colon">:</span><span class="time-part" id="mins">00</span><span class="colon">:</span><span class="time-part" id="secs">00</span><span class="ms-part" id="millis">.000</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-primary" id="btn-start-pause" title="Space">Start</button>
+                <button class="btn btn-secondary" id="btn-lap" disabled title="L">Lap</button>
+                <button class="btn btn-danger" id="btn-reset" disabled title="R">Reset</button>
+            </div>
+            
+            <div class="extra-controls">
+                <button class="btn btn-text" id="btn-save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> Save Session</button>
+                <button class="btn btn-text" id="btn-export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Export</button>
+            </div>
+        </section>
+
+        <div class="sidebar-right">
+            <!-- Laps Card -->
+            <section class="card glass laps-card">
+                <div class="card-header">
+                    <h2>Lap History</h2>
+                    <div class="lap-actions">
+                        <button class="icon-btn-small" id="btn-sort-laps" title="Sort Laps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></button>
+                        <input type="text" id="search-laps" placeholder="Search..." class="search-input">
+                    </div>
+                </div>
+                <div class="laps-container" id="laps-container">
+                    <div class="empty-state">No laps recorded yet.</div>
+                </div>
+            </section>
+        </div>
+
+        <div class="sidebar-left">
+            <!-- Statistics Card -->
+            <section class="card glass stats-card">
+                <h2>Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-box"><span class="stat-label">Total Sessions</span><span class="stat-value" id="stat-sessions">0</span></div>
+                    <div class="stat-box"><span class="stat-label">Total Laps</span><span class="stat-value" id="stat-laps">0</span></div>
+                    <div class="stat-box"><span class="stat-label">Fastest Lap</span><span class="stat-value" id="stat-fastest">--:--:--</span></div>
+                    <div class="stat-box"><span class="stat-label">Longest Session</span><span class="stat-value" id="stat-longest">--:--:--</span></div>
+                </div>
+            </section>
+
+            <!-- Achievements Card -->
+            <section class="card glass achievements-card">
+                <h2>Achievements</h2>
+                <div class="achievements-list" id="achievements-list">
+                    <!-- populated by js -->
+                </div>
+            </section>
+        </div>
+        
+        <!-- Sessions Card -->
+        <section class="card glass sessions-card">
+            <h2>Saved Sessions</h2>
+            <div class="sessions-list" id="sessions-list">
+                <div class="empty-state">No saved sessions.</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Help Panel -->
+    <div class="shortcuts-help card glass">
+        <h3>Shortcuts</h3>
+        <ul>
+            <li><kbd>Space</kbd> Start/Pause</li>
+            <li><kbd>R</kbd> Reset</li>
+            <li><kbd>L</kbd> Lap</li>
+            <li><kbd>F</kbd> Fullscreen</li>
+            <li><kbd>D</kbd> Theme</li>
+            <li><kbd>M</kbd> Mute</li>
+        </ul>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
